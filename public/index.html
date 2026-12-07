@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kudos Wall</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <h1>Kudos Wall</h1>
+    <p class="tagline">Say thank you to a colleague.</p>
+
+    <form id="kudos-form">
+      <label>For <input name="to" required maxlength="60" placeholder="Sam"></label>
+      <label>Message <textarea name="message" required maxlength="280" placeholder="Thanks for fixing the printer!"></textarea></label>
+      <button type="submit">Post Kudos</button>
+      <p id="form-error" role="alert"></p>
+    </form>
+
+    <ul id="wall" aria-label="Kudos"></ul>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
