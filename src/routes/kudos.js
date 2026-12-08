@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { notifyKudos } from '../notify.js';
+import { values } from '../values.js';
 
 const MAX_MESSAGE = 280;
 
@@ -18,8 +19,11 @@ export function kudosRouter(store) {
     if (message.length > MAX_MESSAGE) {
       return res.status(400).json({ error: `Keep the message under ${MAX_MESSAGE} characters.` });
     }
+    if (!values.includes(req.body?.value)) {
+      return res.status(400).json({ error: 'Choose a valid Value.' });
+    }
 
-    const item = store.add({ to, message });
+    const item = store.add({ to, message, value: req.body.value });
     await notifyKudos(item);
     res.status(201).json(item);
   });
