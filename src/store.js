@@ -7,8 +7,8 @@ export function createStore() {
     list() {
       return [...kudos];
     },
-    add({ to, message }) {
-      const item = { id: randomUUID(), to, message, createdAt: new Date().toISOString() };
+    add({ to, message, value }) {
+      const item = { id: randomUUID(), to, message, value, createdAt: new Date().toISOString() };
       kudos.push(item);
       return item;
     },
