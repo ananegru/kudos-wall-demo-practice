@@ -14,7 +14,8 @@
     <form id="kudos-form">
       <label>For <input name="to" required maxlength="60" placeholder="Sam"></label>
       <label>Message <textarea name="message" required maxlength="280" placeholder="Thanks for fixing the printer!"></textarea></label>
-      <button type="submit">Post Kudos</button>
+      <label>Value <select name="value" required disabled><option value="">Choose a Value</option></select></label>
+      <button type="submit" disabled>Post Kudos</button>
       <p id="form-error" role="alert"></p>
     </form>
 
