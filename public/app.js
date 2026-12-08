@@ -3,6 +3,11 @@ const form = document.querySelector('#kudos-form');
 const formError = document.querySelector('#form-error');
 const valuePicker = form.elements.value;
 const submitButton = form.querySelector('button[type="submit"]');
+const valueBadgeClasses = {
+  Teamwork: 'value-badge-teamwork',
+  'Customer first': 'value-badge-customer-first',
+  Innovation: 'value-badge-innovation',
+};
 
 function renderKudos(item) {
   const li = document.createElement('li');
@@ -15,7 +20,7 @@ function renderKudos(item) {
   li.append(to, message);
   if (item.value) {
     const badge = document.createElement('span');
-    badge.className = 'value-badge';
+    badge.className = `value-badge ${valueBadgeClasses[item.value] ?? ''}`;
     badge.textContent = item.value;
     li.append(badge);
   }
