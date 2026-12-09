@@ -1,0 +1,86 @@
+@import '@deckio/deck-engine/styles/global.css';
+@import '@deckio/deck-engine/themes/shadcn.css';
+
+/* Keep DECKIO navigation/export chrome above slide stacking contexts. */
+[class*='navWrapper'] {
+  position: relative;
+  z-index: var(--z-nav);
+}
+
+/* ── Colorful accent tiles (inspired by the AgendaSlide) ───────────────── */
+/* Apply on any <Card> or <SpotlightCard>: className="tile tile-emerald".  */
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tileAccent, #10b981) 35%, transparent) !important;
+  background:
+    linear-gradient(150deg,
+      color-mix(in srgb, var(--tileAccent, #10b981) 18%, transparent) 0%,
+      color-mix(in srgb, var(--tileAccent, #10b981) 6%, rgba(10, 22, 40, 0.85)) 60%,
+      rgba(10, 22, 40, 0.92) 100%) !important;
+  box-shadow:
+    0 10px 30px -12px color-mix(in srgb, var(--tileAccent, #10b981) 50%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.tile::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent,
+    var(--tileAccent, #10b981),
+    transparent);
+  opacity: 0.9;
+  z-index: 2;
+}
+
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 18px 40px -12px color-mix(in srgb, var(--tileAccent, #10b981) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.tile-emerald { --tileAccent: #10b981; }
+.tile-cyan    { --tileAccent: #06b6d4; }
+.tile-blue    { --tileAccent: #3b82f6; }
+.tile-violet  { --tileAccent: #a855f7; }
+.tile-amber   { --tileAccent: #f59e0b; }
+.tile-rose    { --tileAccent: #f43f5e; }
+
+/* ── Directional slide transitions ─────────────────────────────────────── */
+/* Triggered by setting [data-transition='up'|'down'|'right'] on <html>     */
+/* Overrides default left-exit / right-enter motion of the engine.          */
+
+:root[data-transition='up'] .slide          { transform: translateY(60px); }
+:root[data-transition='up'] .slide.active   { transform: translateY(0); }
+:root[data-transition='up'] .slide.exit-left{ transform: translateY(-60px); opacity: 0; }
+
+:root[data-transition='down'] .slide          { transform: translateY(-60px); }
+:root[data-transition='down'] .slide.active   { transform: translateY(0); }
+:root[data-transition='down'] .slide.exit-left{ transform: translateY(60px); opacity: 0; }
+
+:root[data-transition='right'] .slide          { transform: translateX(-60px); }
+:root[data-transition='right'] .slide.active   { transform: translateX(0); }
+:root[data-transition='right'] .slide.exit-left{ transform: translateX(60px); opacity: 0; }
+
+/* ── GitHub dark palette ───────────────────────────────────────────────── */
+.dark {
+  --background: #0d1117;
+  --card: #161b22;
+  --popover: #161b22;
+  --secondary: #21262d;
+  --muted: #21262d;
+  --border: #30363d;
+  --foreground: #e6edf3;
+  --muted-foreground: #8b949e;
+}
+
+.tile-gh-green  { --tileAccent: #3fb950; }
+.tile-gh-blue   { --tileAccent: #58a6ff; }
+.tile-gh-purple { --tileAccent: #a371f7; }
+.tile-gh-orange { --tileAccent: #f0883e; }
